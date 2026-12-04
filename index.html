@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contador Digital Binario de 00 a 99</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#EEF2F5;--paper:#FFFFFF;--ink:#153E56;--mut:#546B7B;--line:#C5D2DB;--acc:#1D6E9E;--on:#FFFFFF;--soft:#DCEAF3;--disp:#150E0D;--seg-on:#FF5A47;--seg-off:#4A2D2A;--led:#FF4A3D;--led-off:#C9D3DA;--glow:rgba(255,74,61,.55);--cu:#B87A1F;
+--f1:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--f2:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C151B;--paper:#13212A;--ink:#E2EEF5;--mut:#92A9B8;--line:#27404F;--acc:#5BB8E8;--on:#06202E;--soft:#17394B;--led-off:#2B3F4B;--cu:#E8AE5A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C151B;--paper:#13212A;--ink:#E2EEF5;--mut:#92A9B8;--line:#27404F;--acc:#5BB8E8;--on:#06202E;--soft:#17394B;--led-off:#2B3F4B;--cu:#E8AE5A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:auto}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f1);padding:1.5rem max(16px,env(safe-area-inset-right,0px)) 2.5rem max(16px,env(safe-area-inset-left,0px))}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:74rem;margin:0 auto}
+h1{font-weight:800;font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.05;margin:0 0 1.5rem;letter-spacing:-.01em;text-align:center;text-wrap:balance}
+h2{font-weight:700;font-size:1.05rem;margin:0 0 .7rem}
+.lede{margin:0 0 1.4rem;color:var(--mut);max-width:44rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+@media (max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:1.25rem;min-width:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1.1rem;min-width:0}
+.m{font-family:var(--f2);font-variant-numeric:tabular-nums}
+.k{font-size:.8rem;color:var(--mut);margin:0}
+/* display hero */
+.hero{background:var(--disp);border-color:#3A2624;color:#F4E7E4;display:grid;gap:1rem}
+.digits{display:flex;gap:1rem;justify-content:center;align-items:flex-end}
+.dg{display:grid;justify-items:center;gap:.3rem}
+.dg svg{height:clamp(8rem,22vw,11.5rem);width:auto;flex:none}
+.dg span{font-size:.8rem;color:#B9A19D}
+.seg{fill:var(--seg-off)}.seg.on{fill:var(--seg-on);filter:drop-shadow(0 0 4px var(--glow))}
+.mini{display:flex;align-items:center;gap:.8rem;background:var(--disp);border-radius:8px;padding:.5rem .8rem;color:#C9B2AE;font-size:.8rem;line-height:1.3}.mini svg{height:4.4rem;width:auto;flex:none}
+.read{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:center;border-top:1px solid #3A2624;padding-top:.9rem}
+.read .v{font-family:var(--f2);font-size:1.4rem;font-weight:500}
+.read .k{color:#B9A19D}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem}
+.blk{border:1.5px solid var(--ink);border-radius:6px;padding:.55rem .6rem;display:grid;gap:.15rem;position:relative;background:var(--paper)}
+.blk b{font-weight:700;font-size:.95rem}
+.blk small{color:var(--mut);font-size:.78rem;line-height:1.3}
+.blk .fr{font-family:var(--f2);font-size:.8rem;color:var(--acc);font-weight:500}
+.dot{position:absolute;top:.5rem;right:.5rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--led-off);border:1px solid var(--line)}
+.dot.on{background:var(--led);box-shadow:0 0 8px 2px var(--glow);border-color:transparent}
+/* ICs */
+.ics{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.ic{border:1px solid var(--line);border-radius:8px;padding:.9rem;display:grid;gap:.7rem}
+.ich{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.ich h3{margin:0;font-size:1.15rem;font-weight:800}
+.bits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.bit{display:grid;justify-items:center;gap:.15rem;text-align:center}
+.bit .q{font-family:var(--f2);font-weight:500;color:var(--cu)}
+.bit .p{font-family:var(--f2);font-size:.7rem;color:var(--mut)}
+.led{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--led-off);border:2px solid var(--line);transition:background .08s,box-shadow .08s}
+.led.on{background:var(--led);border-color:#FFB3AC;box-shadow:0 0 14px 3px var(--glow)}
+.bit .d{font-family:var(--f2);font-size:1.1rem}
+.bit .w{font-family:var(--f2);font-size:.7rem;color:var(--mut)}
+.tbl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem}
+.cell{border:1px solid var(--line);border-radius:5px;text-align:center;padding:.25rem 0;font-family:var(--f2);font-size:.78rem;line-height:1.2}
+.cell small{display:block;color:var(--mut);font-size:.68rem}
+.cell.cur{background:var(--acc);border-color:var(--acc);color:var(--on)}.cell.cur small{color:var(--on)}
+/* controls */
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{font:inherit;font-weight:600;font-size:.92rem;padding:.55rem .9rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--acc)}.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.fld{display:grid;gap:.35rem;margin-top:1rem}
+.fh{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.fh output{font-family:var(--f2);font-weight:400;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--acc);margin:0}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin-top:1rem}
+.sw strong{font-size:.9rem;display:block}
+.pins{list-style:none;margin:0;padding:0}
+.pin{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--line)}
+.pin:first-child{border-top:0;padding-top:0}
+.pn{font-family:var(--f2);font-weight:500;font-size:.85rem;color:var(--cu);border:1px solid var(--line);border-radius:6px;text-align:center;padding:.25rem 0}
+.pm b{font-family:var(--f2);font-weight:500;font-size:.86rem;display:block}.pm span{font-size:.8rem;color:var(--mut);line-height:1.3;display:block}
+.chip{font-family:var(--f2);font-size:.8rem;font-weight:500;min-width:4.4rem;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);text-align:center;white-space:nowrap}
+button.chip{cursor:pointer;color:var(--ink);font-family:var(--f2)}button.chip:hover{border-color:var(--acc)}
+.chip.hi{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.info{margin:1rem 0 0;padding:.55rem .7rem;border-radius:8px;background:var(--soft);font-family:var(--f2);font-size:.8rem;line-height:1.45}
+.note{margin:1.25rem 0 0;color:var(--mut);font-size:.88rem;max-width:62rem}
+@media (prefers-reduced-motion:reduce){.led{transition:none}}
+</style></head>
+<body><div class="wrap">
+<h1>Contador Digital Binario de 00 a 99</h1>
+<main class="grid">
+<div class="col">
+ <section class="card hero" aria-label="Displays">
+  <div class="digits">
+   <div class="dg"><svg viewBox="0 0 60 100" width="60" height="100" id="svT" aria-hidden="true"></svg><span>DIS2 · decenas</span></div>
+   <div class="dg"><svg viewBox="0 0 60 100" width="60" height="100" id="svU" aria-hidden="true"></svg><span>DIS1 · unidades</span></div>
+  </div>
+  <div class="read">
+   <div><p class="k">BCD (decenas unidades)</p><div class="v" id="bin">0000 0000</div></div>
+   <div><p class="k">Decimal</p><div class="v" id="dec">00</div></div>
+   <div><p class="k">Pulsos</p><div class="v" id="pul">0</div></div>
+  </div>
+ </section>
+
+ <section class="card" aria-labelledby="hc"><h2 id="hc">Camino de la señal</h2>
+  <div class="chain">
+   <div class="blk"><i class="dot" id="l1"></i><b>NE555</b><small>Astable, RB regula (L1)</small><span class="fr" id="f1">0 Hz</span></div>
+   <div class="blk"><b>7414</b><small>Disparador Schmitt</small><span class="fr" id="f2">0 Hz</span></div>
+   <div class="blk"><i class="dot" id="l2"></i><b>74HC390 ÷10</b><small>Primera etapa (L2)</small><span class="fr" id="f3">0 Hz</span></div>
+   <div class="blk"><i class="dot" id="l3"></i><b>74HC390 ÷5</b><small>Segunda etapa (L3)</small><span class="fr" id="f4">0 Hz</span></div>
+   <div class="blk"><b>2 × CD4029</b><small>Unidades y decenas</small><span class="fr">hacia IC4 pin 15</span></div>
+   <div class="blk"><b>2 × CD4511</b><small>Decodifican a 7 segmentos</small><span class="fr">DIS1 y DIS2</span></div>
+  </div>
+ </section>
+
+ <section class="card" aria-label="Contadores"><div class="ics" id="ics"></div>
+  <div style="margin-top:1rem"><p class="k" style="margin-bottom:.4rem">Secuencia de IC4 (Q4 Q3 Q2 Q1): solo 0000 a 1001</p><div class="tbl" id="tbl"></div></div>
+ </section>
+</div>
+
+<aside class="col">
+ <section class="card" aria-labelledby="hk"><h2 id="hk">Reloj y controles</h2>
+  <div class="row">
+   <button type="button" class="btn p" id="run">Parar (STOP)</button>
+   <button type="button" class="btn" id="stp">Un pulso</button>
+   <button type="button" class="btn" id="rst">Reiniciar a 00</button>
+  </div>
+  <div class="fld"><div class="fh"><label for="rb">RB (potenciómetro)</label><output id="rbo" for="rb">10 kΩ</output></div>
+   <input type="range" id="rb" min="0" max="47" step="0.5" value="10"></div>
+  <div class="sw"><div><strong>Divisores ÷10 y ÷5</strong><span class="k">Apágalos para llevar el reloj directo a IC4.</span></div>
+   <button type="button" class="chip hi" id="dv" role="switch" aria-checked="true">Con ÷50</button></div>
+  <p class="info" id="inf"></p>
+ </section>
+
+ <section class="card" aria-labelledby="hp"><h2 id="hp">Pines de los CD4029</h2>
+  <ul class="pins" id="pins"></ul>
+ </section>
+</aside>
+</main>
+<p class="note">El simulador es un modelo ideal: las decenas avanzan cuando las unidades pasan de 9 a 0 (o de 0 a 9 si baja). En tu montaje el Carry Out llega a IC5 a través del segundo inversor del 7414, así que conviene probar 09→10, 99→00, 10→09 y 00→99 con el circuito real.</p>
+</div>
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)};
+var S={up:true,run:true,div:true,rb:10,u:0,t:0,c:0,done:0,pul:0,flash:0};
+var Q=[['Q4',2,8],['Q3',14,4],['Q2',11,2],['Q1',6,1]];
+var SG={a:['H',8],g:['H',50],d:['H',92],f:['V',8,10,48],e:['V',8,52,90],b:['V',52,10,48],c:['V',52,52,90]};
+var DG=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+function poly(d){if(d[0]==='H'){var y=d[1];return '10,'+y+' 14,'+(y-4.5)+' 46,'+(y-4.5)+' 50,'+y+' 46,'+(y+4.5)+' 14,'+(y+4.5)}
+var x=d[1],a=d[2],b=d[3];return x+','+a+' '+(x+4.5)+','+(a+4)+' '+(x+4.5)+','+(b-4)+' '+x+','+b+' '+(x-4.5)+','+(b-4)+' '+(x-4.5)+','+(a+4)}
+var SEGH=Object.keys(SG).map(function(s){return '<polygon class="seg" data-s="'+s+'" points="'+poly(SG[s])+'"/>'}).join('');
+['svT','svU'].forEach(function(id){$('#'+id).innerHTML=SEGH});
+var cards=[];
+function mk(name,sub,drv){var e=document.createElement('article');e.className='ic';
+e.innerHTML='<div class="ich"><h3>'+name+'</h3><span class="k">'+sub+'</span></div><div class="bits">'+Q.map(function(q){return '<div class="bit"><span class="q">'+q[0]+'</span><span class="p">pin '+q[1]+'</span><span class="led"></span><span class="d">0</span><span class="w">×'+q[2]+'</span></div>'}).join('')+'</div><div class="mini"><svg class="ms" viewBox="0 0 60 100" width="60" height="100" aria-hidden="true">'+SEGH+'</svg><span>'+drv+'</span></div>';
+$('#ics').appendChild(e);return{leds:e.querySelectorAll('.led'),ds:e.querySelectorAll('.d'),svg:e.querySelector('.ms')}}
+cards[1]=mk('IC5 · CD4029','decenas','CD4511 IC6 → DIS2, dígito de las decenas');cards[0]=mk('IC4 · CD4029','unidades','CD4511 IC7 → DIS1, dígito de las unidades');
+var cells=[];for(var i=0;i<10;i++){var c=document.createElement('div');c.className='cell';c.innerHTML='<small>'+i+'</small>'+('0000'+i.toString(2)).slice(-4);$('#tbl').appendChild(c);cells.push(c)}
+var PINS=[
+{n:9,nm:'BIN/DEC',fx:false,d:function(){return 'GND: modo decimal, cada CD4029 cuenta de 0 a 9'}},
+{n:10,nm:'UP/DWN (SW1)',key:'up',d:function(v){return v?'+5 V: cuenta hacia arriba (00 a 99)':'GND: cuenta hacia abajo (99 a 00)'}},
+{n:5,nm:'CI',fx:false,d:function(){return 'GND: conteo habilitado'}},
+{n:1,nm:'PR',fx:false,d:function(){return 'GND: sin carga. Con +5 V cargaría las entradas J'}},
+{n:15,nm:'CK de IC4',live:'ck',d:function(){return 'Reloj que llega de IC3: '+fm(of())}},
+{n:7,nm:'CO de IC4',live:'co',d:function(v){return v?'Reposo (+5 V)':'Activo (GND): IC5 cuenta en el próximo pulso'}}];
+PINS.forEach(function(p){var li=document.createElement('li');li.className='pin';
+li.innerHTML='<span class="pn">'+p.n+'</span><div class="pm"><b>'+p.nm+'</b><span></span></div>';
+var ch=p.key?document.createElement('button'):document.createElement('span');
+if(p.key){ch.type='button';ch.setAttribute('role','switch');ch.setAttribute('aria-label','Pin 10 UP/DWN');ch.addEventListener('click',function(){S.up=!S.up})}
+ch.className='chip';li.appendChild(ch);$('#pins').appendChild(li);p.ch=ch;p.sp=$('span',li.firstChild.nextSibling)});
+/* lógica */
+function stp(v,up){return up?(v>=9?0:v+1):(v<=0?9:v-1)}
+function wrapU(){return S.up?S.u===9:S.u===0}
+function tick(){S.pul++;var w=wrapU();S.u=stp(S.u,S.up);if(w)S.t=stp(S.t,S.up)}
+function N(){return S.div?50:1}
+function f555(){return 1.44/((2700+2*S.rb*1000)*1e-6)}
+function of(){return f555()/N()}
+function fm(f){return (f<10?f.toFixed(2):f<100?f.toFixed(1):String(Math.round(f)))+' Hz'}
+function per(f){var s=1/f;return s>=1?s.toFixed(1)+' s':Math.round(s*1000)+' ms'}
+function bin(v){return ('0000'+v.toString(2)).slice(-4)}
+function segEl(el,v){var l=DG[v];el.querySelectorAll('.seg').forEach(function(s){s.classList.toggle('on',l.indexOf(s.getAttribute('data-s'))!==-1)})}
+function setSeg(id,v){segEl($('#'+id),v)}
+function dot(id,f,ph){var e=$('#'+id);if(f>8){e.classList.add('on');e.style.opacity='.55'}else{e.style.opacity='1';e.classList.toggle('on',ph%1<.5)}}
+function draw(){
+[S.u,S.t].forEach(function(v,k){Q.forEach(function(q,i){var on=(v>>(3-i))&1;cards[k].leds[i].classList.toggle('on',!!on);cards[k].ds[i].textContent=on})});
+setSeg('svU',S.u);setSeg('svT',S.t);segEl(cards[0].svg,S.u);segEl(cards[1].svg,S.t);
+$('#bin').textContent=bin(S.t)+' '+bin(S.u);$('#dec').textContent=''+S.t+S.u;$('#pul').textContent=S.pul;
+cells.forEach(function(x,i){x.classList.toggle('cur',i===S.u)});
+var a=f555(),n=S.div?10:1;
+$('#f1').textContent=fm(a);$('#f2').textContent=fm(a);$('#f3').textContent=fm(a/n);$('#f4').textContent=fm(of());
+dot('l1',a,S.c);dot('l2',a/n,S.c/n);dot('l3',of(),S.c/N());
+var co=!wrapU();
+PINS.forEach(function(p){var v=p.key?S[p.key]:p.live==='ck'?(S.c/N())%1<.5:p.live==='co'?co:false;
+p.ch.textContent=v?'+5 V':'GND';p.ch.classList.toggle('hi',!!v);if(p.key)p.ch.setAttribute('aria-checked',String(v));
+p.sp.textContent=p.d(p.key?S.up:v)});
+$('#run').textContent=S.run?'Parar (STOP)':'Seguir (CONT)';$('#stp').disabled=S.run;
+$('#rbo').textContent=S.rb+' kΩ';$('#dv').textContent=S.div?'Con ÷50':'Directo';$('#dv').classList.toggle('hi',S.div);$('#dv').setAttribute('aria-checked',String(S.div));
+$('#inf').textContent='Pin 15: '+fm(of())+' · un pulso cada '+per(of())}
+$('#run').addEventListener('click',function(){S.run=!S.run});
+$('#stp').addEventListener('click',function(){tick()});
+$('#rst').addEventListener('click',function(){S.u=0;S.t=0;S.pul=0;S.c=0;S.done=0});
+$('#rb').addEventListener('input',function(e){S.rb=Number(e.target.value)});
+$('#dv').addEventListener('click',function(){S.div=!S.div;S.done=Math.floor(S.c/N())});
+var last=performance.now();
+function frame(t){var dt=Math.min(.1,(t-last)/1000);last=t;
+if(S.run){S.c+=dt*f555();var g=Math.floor(S.c/N()),k=0;while(S.done<g&&k<200){S.done++;tick();k++}if(S.done<g)S.done=g}
+draw();requestAnimationFrame(frame)}
+try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)S.run=false}catch(e){}
+draw();requestAnimationFrame(frame);
+})();
+</script></body></html>
